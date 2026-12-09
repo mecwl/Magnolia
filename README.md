@@ -101,7 +101,7 @@ py tomsdinermenu.py
  
 </details>
  <details>
-<summary><b>Linux: Fish</b></summary>
+<summary><b> macOS / Linux: Fish</b></summary>
  
 ```fish
 # Fish
