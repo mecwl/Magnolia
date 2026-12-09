@@ -51,7 +51,7 @@ The bot doesn't need any privileged intents.
 ```bash
 # Bash
 git clone https://github.com/mecwl/Magnolia.git
-cd magnolia
+cd Magnolia
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
@@ -70,7 +70,7 @@ python3 tomsdinermenu.py
 ```bash
 # Bash
 git clone https://github.com/mecwl/Magnolia.git
-cd magnolia
+cd Magnolia
 python -m venv venv
 source venv/Scripts/activate
 pip install -r requirements.txt
@@ -88,7 +88,7 @@ If `python` isn't recognised, use `py` instead (for example `py -m venv venv`).
 ```powershell
 # PowerShell
 git clone https://github.com/mecwl/Magnolia.git
-cd magnolia
+cd Magnolia
 py -m venv venv
 venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -100,14 +100,28 @@ py tomsdinermenu.py
 - Use `Set-Content` to create `.env`, not `echo ... > .env`. In older PowerShell versions, `>` saves the file in an encoding the bot can't read.
  
 </details>
+ <details>
+<summary><b>Linux: Fish</b></summary>
  
+```fish
+# Fish
+git clone https://github.com/mecwl/Magnolia.git
+cd Magnolia
+python -m venv venv
+source venv/Scripts/activate.fish
+pip install -r requirements.txt
+echo "DISCORD_TOKEN=your-bot-token-here" > .env
+python tomsdinermenu.py
+```
+</details>
+
 <details>
 <summary><b>Windows: Command Prompt (cmd)</b></summary>
  
 ```bat
 # Command Prompt
 git clone https://github.com/mecwl/Magnolia.git
-cd magnolia
+cd Magnolia
 py -m venv venv
 venv\Scripts\activate.bat
 pip install -r requirements.txt
