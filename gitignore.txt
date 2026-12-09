@@ -1,0 +1,6 @@
+.env
+orders.json
+*.tmp
+__pycache__/
+venv/
+.venv/
