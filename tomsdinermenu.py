@@ -35,6 +35,8 @@ PROFILE = {
     "nickname": "|[ Magnolia ]|",        # <-- name shown in each server 
     "description": "Your own shark-girl waitress! Creates, logs, and shows you all existing orders. Find more at https://github.com/mecwl/Magnolia ",      # <-- 400 characters max
     "avatar_file": "botpfp.png",         # <-- picture has to be in the project folder
+}
+PROFILE_STATE_FILE = Path("profile_state.json")
     
 # =====================================================================
 #  menu (prices in dollars)
