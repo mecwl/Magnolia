@@ -3,6 +3,8 @@ import json
 import os
 import shutil
 import time
+import hashlib
+import aiohttp
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -22,11 +24,18 @@ DATA_FILE = Path("orders.json")                         # order storage
 MAX_ITEMS_PER_ORDER = 40
 ITEMS_PER_PAGE = 5                                      # orders shown per page in open-orders / order-history
 
-# ---- Robbery counter ----
+# ---- robbery counter ----
 ROBBERY_ADMIN_ROLE_IDS = ["[ID]"]   # <-- role IDs allowed to remove/set the count
 ROBBERY_ADMIN_USER_IDS = ["[ID]"]   
 ROBBERY_BUTTON_COOLDOWN = 30        # seconds 
 
+# ---- profile/customization ----
+PROFILE = {
+    "username": "magnolia",            # <-- bot's account name 
+    "nickname": "|[ Magnolia ]|",        # <-- name shown in each server 
+    "description": "Your own shark-girl waitress! Creates, logs, and shows you all existing orders. Find more at https://github.com/mecwl/Magnolia ",      # <-- 400 characters max
+    "avatar_file": "botpfp.png",         # <-- picture has to be in the project folder
+    
 # =====================================================================
 #  menu (prices in dollars)
 # =====================================================================
@@ -436,14 +445,75 @@ class RobberyView(discord.ui.View):
 class DinerBot(commands.Bot):
     def __init__(self):
         super().__init__(command_prefix="!", intents=discord.Intents.default())
+        self._profile_applied = False
 
     async def setup_hook(self):
         self.add_view(RobberyView())
-        await self.tree.sync()  
+        await self.tree.sync()
         print("Synced commands globally")
 
     async def on_ready(self):
         print(f"Logged in as {self.user} (ID: {self.user.id})")
+        if not self._profile_applied:
+            self._profile_applied = True
+            await self.apply_profile()
+        for guild in self.guilds:
+            await self.apply_nickname(guild)
+
+    async def on_guild_join(self, guild: discord.Guild):
+        await self.apply_nickname(guild)
+
+    @staticmethod
+    def _is_set(value: str | None) -> bool:
+        return bool(value) and not value.startswith("[")
+
+    async def apply_nickname(self, guild: discord.Guild):
+        nick = PROFILE["nickname"]
+        if not self._is_set(nick) or guild.me is None or guild.me.nick == nick:
+            return
+        try:
+            await guild.me.edit(nick=nick)
+        except discord.HTTPException:
+            print(f"Couldn't set nickname in {guild.name} (needs the Change Nickname permission)")
+
+    async def apply_profile(self):
+        avatar_path = Path(PROFILE["avatar_file"])
+        avatar_bytes = avatar_path.read_bytes() if avatar_path.exists() else None
+
+        fingerprint = hashlib.sha256(
+            json.dumps(
+                {"u": PROFILE["username"], "d": PROFILE["description"]}, sort_keys=True
+            ).encode()
+            + (avatar_bytes or b"")
+        ).hexdigest()
+        if PROFILE_STATE_FILE.exists():
+            saved = json.loads(PROFILE_STATE_FILE.read_text(encoding="utf-8"))
+            if saved.get("fingerprint") == fingerprint:
+                return
+
+        try:
+            changes = {}
+            if self._is_set(PROFILE["username"]) and PROFILE["username"] != self.user.name:
+                changes["username"] = PROFILE["username"]
+            if avatar_bytes:
+                changes["avatar"] = avatar_bytes
+            if changes:
+                await self.user.edit(**changes)
+
+            if self._is_set(PROFILE["description"]):
+                async with aiohttp.ClientSession() as session:
+                    async with session.patch(
+                        "https://discord.com/api/v10/applications/@me",
+                        headers={"Authorization": f"Bot {BOT_TOKEN}"},
+                        json={"description": PROFILE["description"][:400]},
+                    ) as resp:
+                        if resp.status >= 300:
+                            print(f"Couldn't set description: {resp.status} {await resp.text()}")
+
+            PROFILE_STATE_FILE.write_text(json.dumps({"fingerprint": fingerprint}), encoding="utf-8")
+            print("Bot profile updated")
+        except discord.HTTPException as e:
+            print(f"Couldn't update bot profile: {e}")
 
 
 bot = DinerBot()
