@@ -1,8 +1,8 @@
-# Tom's Diner Order Bot
+# Tom's Diner Waitress
  
-A Discord bot for logging orders at Tom's Diner. Build an order with dropdown menus, track what's still open, look back through past orders, and keep track of how many times we get robbed. :D
+A Discord bot for logging orders at Tom's Diner. Tell Magnolia - the bot, lovingly named after my OC - an order with dropdown menus, track what's still open, look back through past orders, and keep track of how many times we get robbed. :D
  
-Every server the bot is in keeps its own orders, order history and robbery count. These will be stored locally in the same project folder as where this is ran.
+Every server she's is in keeps its own orders, order history and robbery count. These will be stored locally in the same project folder as where this is ran.
  
 ## Features
  
