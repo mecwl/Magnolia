@@ -50,7 +50,7 @@ The bot doesn't need any privileged intents.
  
 ```bash
 # Bash
-git clone https://github.com/mecwl/tomsdinermenu.git
+git clone https://github.com/mecwl/Tom-s-Diner-Waitress.git
 cd tomsdinermenu
 python3 -m venv venv
 source venv/bin/activate
@@ -69,7 +69,7 @@ python3 tomsdinermenu.py
  
 ```bash
 # Bash
-git clone https://github.com/mecwl/tomsdinermenu.git
+git clone https://github.com/mecwl/Tom-s-Diner-Waitress.git
 cd tomsdinermenu
 python -m venv venv
 source venv/Scripts/activate
@@ -87,7 +87,7 @@ If `python` isn't recognised, use `py` instead (for example `py -m venv venv`).
  
 ```powershell
 # PowerShell
-git clone https://github.com/mecwl/tomsdinermenu.git
+git clone https://github.com/mecwl/Tom-s-Diner-Waitress.git
 cd tomsdinermenu
 py -m venv venv
 venv\Scripts\Activate.ps1
@@ -106,7 +106,7 @@ py tomsdinermenu.py
  
 ```bat
 # Command Prompt
-git clone https://github.com/mecwl/tomsdinermenu.git
+git clone https://github.com/mecwl/Tom-s-Diner-Waitress.git
 cd tomsdinermenu
 py -m venv venv
 venv\Scripts\activate.bat
