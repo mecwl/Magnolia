@@ -196,7 +196,7 @@ class ItemSelect(discord.ui.Select):
             )
             return
         name, cents = self.items_list[int(self.values[0])]
-        view.items.append({"name": name, "price": cents} 
+        view.items.append({"name": name, "price": cents}) 
         await interaction.response.edit_message(embed=view.build_embed(), view=view)
 
 
