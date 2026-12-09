@@ -1,4 +1,4 @@
-# Tom's Diner Waitress
+# Magnolia the Waitress 
  
 A Discord bot for logging orders at Tom's Diner. Tell Magnolia - the bot, lovingly named after my OC - an order with dropdown menus, track what's still open, look back through past orders, and keep track of how many times we get robbed. :D
  
@@ -50,8 +50,8 @@ The bot doesn't need any privileged intents.
  
 ```bash
 # Bash
-git clone https://github.com/mecwl/Tom-s-Diner-Waitress.git
-cd tomsdinermenu
+git clone https://github.com/mecwl/Magnolia.git
+cd magnolia
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
@@ -69,8 +69,8 @@ python3 tomsdinermenu.py
  
 ```bash
 # Bash
-git clone https://github.com/mecwl/Tom-s-Diner-Waitress.git
-cd tomsdinermenu
+git clone https://github.com/mecwl/Magnolia.git
+cd magnolia
 python -m venv venv
 source venv/Scripts/activate
 pip install -r requirements.txt
@@ -87,8 +87,8 @@ If `python` isn't recognised, use `py` instead (for example `py -m venv venv`).
  
 ```powershell
 # PowerShell
-git clone https://github.com/mecwl/Tom-s-Diner-Waitress.git
-cd tomsdinermenu
+git clone https://github.com/mecwl/Magnolia.git
+cd magnolia
 py -m venv venv
 venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -106,8 +106,8 @@ py tomsdinermenu.py
  
 ```bat
 # Command Prompt
-git clone https://github.com/mecwl/Tom-s-Diner-Waitress.git
-cd tomsdinermenu
+git clone https://github.com/mecwl/Magnolia.git
+cd magnolia
 py -m venv venv
 venv\Scripts\activate.bat
 pip install -r requirements.txt
